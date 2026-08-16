@@ -7,6 +7,9 @@ Also Note: Use GCC 4.8 (not 4.9 or newer, as those versions have more aggressive
 
 Bootloader for STM32F103 boards, for use with the Arduino_STM32 repo and the Arduino IDE
 
+Arduino 用户程序使用 Maple DFU 手动编译和烧录的步骤见
+[docs/DFU_UPLOAD.md](docs/DFU_UPLOAD.md)。
+
 This repo is a derivation of  https://github.com/jonatanolofsson/maple-bootloader (mini-boot branch) which is in turn a derivation of the maple-bootloader created by Leaflabs http://github.com/leaflabs/maple-bootloader
 
 The bootloader has been reworked so that all versions are contained in the Master branch, rather than 1 branch per version / board.
@@ -95,7 +98,6 @@ Note: Upload to 0x8005000 was retained for backward compatibility.
 
 
 If you have questions about the bootloader please raise an issue and I will attempt to answer them.
-
 
 
 
