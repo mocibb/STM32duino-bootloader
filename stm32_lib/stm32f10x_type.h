@@ -18,6 +18,8 @@
 #ifndef __STM32F10x_TYPE_H
 #define __STM32F10x_TYPE_H
 
+#include <stdbool.h>
+
 /* Includes ------------------------------------------------------------------*/
 /* Exported types ------------------------------------------------------------*/
 typedef signed long  s32;
@@ -52,7 +54,8 @@ typedef volatile unsigned long  const vuc32;  /* Read Only */
 typedef volatile unsigned short const vuc16;  /* Read Only */
 typedef volatile unsigned char  const vuc8;   /* Read Only */
 
-typedef enum {FALSE = 0, TRUE = !FALSE} bool;
+#define FALSE false
+#define TRUE  true
 
 typedef enum {RESET = 0, SET = !RESET} FlagStatus, ITStatus;
 

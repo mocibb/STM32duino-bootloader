@@ -17,10 +17,12 @@
 #ifndef __USB_TYPE_H
 #define __USB_TYPE_H
 
+#include <stdbool.h>
+
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 #ifndef NULL
-#define NULL ((void *)0)
+#define NULL 0
 #endif
 
 #ifndef __STM32F10x_TYPE_H
@@ -50,11 +52,8 @@ typedef volatile unsigned short const    vuc16;  /* Read Only */
 typedef volatile unsigned char  const    vuc8;   /* Read Only */
 
 
-typedef enum
-{
-  FALSE = 0, TRUE  = !FALSE
-}
-bool;
+#define FALSE false
+#define TRUE  true
 
 typedef enum { RESET = 0, SET   = !RESET } FlagStatus, ITStatus;
 

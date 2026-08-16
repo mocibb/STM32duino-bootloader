@@ -180,12 +180,27 @@ void setupFLASH() {
 
 bool checkUserCode(u32 usrAddr) {
     u32 sp = *(vu32 *) usrAddr;
+    u32 resetVector = *(vu32 *)(usrAddr + 0x04);
+    u32 resetAddress;
+    u32 flashEnd;
 
-    if ((sp & 0x2FFE0000) == 0x20000000) {
-        return (TRUE);
-    } else {
-        return (FALSE);
+    /* The initial MSP may equal RAM_END, which is the end of SRAM. */
+    if ((sp & 0x03) != 0 || sp < 0x20000000 || sp > RAM_END) {
+        return FALSE;
     }
+
+    /* A reset vector must be a Thumb address inside this user image. */
+    if ((resetVector & 0x01) == 0) {
+        return FALSE;
+    }
+
+    resetAddress = resetVector & ~(u32)0x01;
+    flashEnd = (u32)getFlashEnd();
+    if (resetAddress < usrAddr || resetAddress >= flashEnd) {
+        return FALSE;
+    }
+
+    return TRUE;
 }
 
 void setMspAndJump(u32 usrAddr) {
@@ -194,12 +209,13 @@ void setMspAndJump(u32 usrAddr) {
     // didn't insert any pop from the SP after having set the MSP.
     typedef void (*funcPtr)(void);
     u32 jumpAddr = *(vu32 *)(usrAddr + 0x04); /* reset ptr in vector table */
+    u32 mspValue = *(vu32 *)usrAddr;
 
-    funcPtr usrMain = (funcPtr) jumpAddr;
+    funcPtr usrMain = (funcPtr)jumpAddr;
 
-    SET_REG(SCB_VTOR, (vu32) (usrAddr));
+    SET_REG(SCB_VTOR, usrAddr);
 
-    asm volatile("msr msp, %0"::"g"(*(volatile u32 *)usrAddr));
+    asm volatile("msr msp, %0" : : "r"(mspValue) : "memory");
 
     usrMain();                                /* go! */
 }

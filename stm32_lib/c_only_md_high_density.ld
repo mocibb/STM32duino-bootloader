@@ -126,12 +126,6 @@ PROVIDE ( _end = _ebss );
  */
 
 /* remove the debugging information from the standard libraries */
-DISCARD :
-	{
-  	libc.a ( * )
-    libm.a ( * )
-    libgcc.a ( * )
-  }
 
 /* Stabs debugging sections.  */
     .stab          0 : { *(.stab) }

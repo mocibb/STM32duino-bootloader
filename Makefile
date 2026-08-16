@@ -36,8 +36,8 @@ CFLAGS += $(patsubst %,-I%,$(INCDIRS))
 # Assembler Flags
 ASFLAGS = -Wa,-adhlns=$(BUILDDIR)/$(<:.s=.lst)#,--g$(DEBUG)
 
-LDFLAGS = -nostartfiles -Wl,-Map=$(TARGET).map,--cref,--gc-sections
-LDFLAGS += -lc -lgcc
+LDFLAGS = -nostdlib -Wl,-Map=$(TARGET).map,--cref,--gc-sections
+LDFLAGS += -lgcc
 
 
 
